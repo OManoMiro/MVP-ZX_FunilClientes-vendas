@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08111f">
+    <title>Zhong Xing Angola | Indústria e Comércio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #08111f;
+            --navy-2: #101c2d;
+            --blue: #0d47a1;
+            --blue-bright: #2471d0;
+            --red: #d91e18;
+            --steel: #b8c2d1;
+            --line: rgba(184, 194, 209, .18);
+            --paper: #f4f6f8;
+            --ink: #111827;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Manrope", "Noto Sans SC", sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+        }
+        button, input, select, textarea { font: inherit; }
+        button, [role="tab"] { cursor: pointer; }
+        .shell { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+        .topbar {
+            position: relative;
+            z-index: 20;
+            background: var(--navy);
+            border-bottom: 1px solid rgba(255,255,255,.09);
+        }
+        .nav {
+            height: 84px;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        .brand { display: flex; align-items: center; gap: 13px; color: white; text-decoration: none; margin-right: auto; }
+        .brand img { width: 172px; height: 58px; object-fit: contain; object-position: left center; }
+        .brand-copy strong { display: block; font-size: 17px; letter-spacing: .11em; }
+        .brand-copy span { display: block; margin-top: 3px; color: #9eabba; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+        .tabs { display: flex; align-items: stretch; height: 84px; }
+        .tab {
+            position: relative;
+            border: 0;
+            background: transparent;
+            color: #aeb8c5;
+            padding: 0 18px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .tab:hover { color: white; }
+        .tab.active { color: white; }
+        .tab.active::after {
+            content: "";
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 0;
+            height: 3px;
+            background: var(--red);
+        }
+        .tab.locked { color: #778295; }
+        .soon {
+            display: inline-block;
+            margin-left: 7px;
+            border: 1px solid #526174;
+            border-radius: 999px;
+            padding: 3px 6px;
+            color: #acb7c6;
+            font-size: 9px;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            vertical-align: 1px;
+        }
+        .language {
+            display: flex;
+            align-items: center;
+            border-left: 1px solid var(--line);
+            padding-left: 20px;
+        }
+        .language button {
+            width: 38px;
+            height: 38px;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: #96a2b1;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .language button.active { background: white; color: var(--navy); }
+
+        .hero {
+            min-height: calc(100vh - 84px);
+            color: white;
+            background:
+                linear-gradient(90deg, rgba(8,17,31,.98) 0%, rgba(8,17,31,.92) 48%, rgba(8,17,31,.42) 100%),
+                linear-gradient(0deg, rgba(8,17,31,.35), rgba(8,17,31,.05)),
+                url("https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1800&q=85") center/cover;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 0 56%;
+            opacity: .14;
+            background-image: linear-gradient(30deg, transparent 49.5%, white 50%, transparent 50.5%);
+            background-size: 54px 54px;
+        }
+        .hero-inner {
+            min-height: calc(100vh - 84px);
+            display: grid;
+            grid-template-columns: minmax(0, 720px) 1fr;
+            align-items: center;
+            padding-top: 48px;
+            padding-bottom: 72px;
+        }
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+            color: #ccd4df;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+        }
+        .eyebrow::before { content: ""; width: 38px; height: 2px; background: var(--red); }
+        h1 { max-width: 720px; margin: 0; font-size: clamp(46px, 6vw, 78px); line-height: .98; letter-spacing: -.055em; }
+        h1 em { color: #82aee6; font-style: normal; }
+        .hero-lead { max-width: 590px; margin: 26px 0 34px; color: #c7d0dc; font-size: 18px; line-height: 1.75; }
+        .actions { display: flex; align-items: center; gap: 18px; }
+        .primary {
+            min-height: 54px;
+            border: 0;
+            border-radius: 4px;
+            background: var(--red);
+            color: white;
+            padding: 0 24px;
+            font-weight: 800;
+            font-size: 14px;
+            box-shadow: 0 12px 30px rgba(217,30,24,.2);
+        }
+        .primary:hover { background: #be1712; transform: translateY(-1px); }
+        .status-link { color: #aeb8c5; font-size: 12px; line-height: 1.5; }
+        .status-link strong { display: block; color: white; }
+        .status-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #f4aa3c; box-shadow: 0 0 0 4px rgba(244,170,60,.12); }
+        .capabilities {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-top: 1px solid rgba(255,255,255,.12);
+            background: rgba(8,17,31,.72);
+            backdrop-filter: blur(8px);
+        }
+        .capability-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+        .capability { min-height: 84px; display: flex; align-items: center; gap: 13px; border-right: 1px solid rgba(255,255,255,.10); padding: 18px 22px; }
+        .capability:last-child { border-right: 0; }
+        .capability-num { color: #6f8198; font-size: 11px; }
+        .capability strong { display: block; font-size: 13px; }
+        .capability span:last-child { display: block; margin-top: 4px; color: #98a5b5; font-size: 10px; }
+
+        .page { display: none; min-height: calc(100vh - 84px); }
+        .page.active { display: block; }
+        .register-page { background: #edf1f5; padding: 54px 0 64px; }
+        .register-layout { display: grid; grid-template-columns: 280px minmax(0, 780px); justify-content: space-between; gap: 48px; }
+        .register-aside { padding-top: 12px; }
+        .register-aside .eyebrow { color: #5d6d82; }
+        .register-aside h2 { margin: 0 0 16px; color: var(--navy); font-size: 38px; line-height: 1.08; letter-spacing: -.04em; }
+        .register-aside p { color: #68768a; line-height: 1.75; font-size: 14px; }
+        .trust-list { margin-top: 28px; border-top: 1px solid #d7dde5; }
+        .trust-item { display: flex; gap: 10px; border-bottom: 1px solid #d7dde5; padding: 13px 0; color: #536174; font-size: 12px; }
+        .trust-item::before { content: "✓"; color: var(--blue); font-weight: 900; }
+        .form-card { background: white; border: 1px solid #dde3e9; border-radius: 8px; box-shadow: 0 18px 50px rgba(24,38,58,.07); }
+        .form-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #edf0f3; padding: 22px 28px; }
+        .form-head strong { font-size: 14px; }
+        .form-head span { color: #8b96a5; font-size: 11px; }
+        form { padding: 28px; }
+        .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .field.full { grid-column: 1 / -1; }
+        label { display: block; margin-bottom: 8px; color: #394659; font-size: 12px; font-weight: 800; }
+        input, select, textarea {
+            width: 100%;
+            border: 1px solid #ccd5df;
+            border-radius: 5px;
+            background: white;
+            color: var(--ink);
+            outline: none;
+        }
+        input, select { height: 48px; padding: 0 14px; }
+        textarea { min-height: 92px; resize: vertical; padding: 13px 14px; }
+        input:focus, select:focus, textarea:focus { border-color: var(--blue-bright); box-shadow: 0 0 0 3px rgba(36,113,208,.10); }
+        .consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 22px; color: #69778a; font-size: 12px; line-height: 1.6; }
+        .consent input { flex: 0 0 auto; width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--blue); }
+        .form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+        .secondary { min-height: 48px; border: 1px solid #ccd5df; border-radius: 4px; background: white; color: #5d6978; padding: 0 18px; font-size: 13px; font-weight: 700; }
+        .data-note { margin-top: 12px; color: #8b96a5; font-size: 10px; text-align: right; }
+
+        .orders-page { min-height: calc(100vh - 84px); display: grid; place-items: center; background: #edf1f5; padding: 64px 32px; }
+        .orders-card { max-width: 620px; text-align: center; background: white; border: 1px solid #dde3e9; border-radius: 8px; padding: 56px; box-shadow: 0 18px 50px rgba(24,38,58,.07); }
+        .lock-icon { width: 62px; height: 62px; display: grid; place-items: center; margin: 0 auto 24px; border-radius: 50%; background: #eef2f7; color: #65758a; font-size: 24px; }
+        .orders-card h2 { margin: 0 0 14px; color: var(--navy); font-size: 36px; letter-spacing: -.04em; }
+        .orders-card p { margin: 0 auto; max-width: 470px; color: #69778a; line-height: 1.75; }
+        .orders-card .soon-large { display: inline-block; margin-top: 26px; border: 1px solid #d9dfe7; border-radius: 999px; padding: 8px 13px; color: #65758a; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+
+        .toast {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 50;
+            max-width: 390px;
+            border-left: 4px solid #24a34a;
+            border-radius: 5px;
+            background: var(--navy);
+            color: white;
+            padding: 16px 20px;
+            box-shadow: 0 14px 40px rgba(8,17,31,.24);
+            font-size: 13px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: .28s ease;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        @media (max-width: 900px) {
+            .shell { padding: 0 20px; }
+            .nav { height: 72px; gap: 8px; }
+            .brand img { width: 140px; height: 48px; }
+            .brand-copy { display: none; }
+            .tabs { height: 72px; margin-left: auto; }
+            .tab { padding: 0 10px; font-size: 12px; }
+            .tab.active::after { left: 10px; right: 10px; }
+            .soon { display: none; }
+            .language { padding-left: 8px; }
+            .language button { width: 34px; height: 34px; }
+            .hero, .hero-inner { min-height: calc(100vh - 72px); }
+            .hero-inner { grid-template-columns: 1fr; padding-top: 28px; padding-bottom: 130px; }
+            .capability-grid { grid-template-columns: 1fr 1fr; }
+            .capability { min-height: 62px; padding: 10px 14px; }
+            .register-layout { grid-template-columns: 1fr; gap: 28px; }
+            .register-aside h2 { font-size: 32px; }
+            .trust-list { display: none; }
+        }
+        @media (max-width: 620px) {
+            .shell { padding: 0 16px; }
+            .nav { height: 64px; }
+            .brand img { width: 110px; height: 42px; }
+            .tabs { height: 64px; }
+            .tab { padding: 0 7px; font-size: 11px; }
+            .tab[data-page="landing"] { display: none; }
+            .language button { width: 30px; height: 30px; font-size: 10px; }
+            .hero, .hero-inner { min-height: calc(100vh - 64px); }
+            .hero-inner { padding-bottom: 130px; }
+            h1 { font-size: 43px; }
+            .hero-lead { font-size: 15px; line-height: 1.65; }
+            .actions { align-items: flex-start; flex-direction: column; }
+            .primary { width: 100%; }
+            .capability-grid { grid-template-columns: 1fr 1fr; }
+            .capability { min-height: 58px; }
+            .capability span:last-child { display: none; }
+            .register-page { padding: 32px 0 48px; }
+            .fields { grid-template-columns: 1fr; }
+            .field.full { grid-column: auto; }
+            form { padding: 20px 16px; }
+            .form-head { padding: 18px 16px; }
+            .form-actions { flex-direction: column-reverse; }
+            .form-actions button { width: 100%; }
+            .orders-card { padding: 40px 20px; }
+            .orders-card h2 { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <nav class="shell nav" aria-label="Navegação principal">
+            <a class="brand" href="#" data-tab="landing" aria-label="Zhong Xing Angola - inicio">
+                <img src="zxic-official-logo.jpeg" alt="ZHONG XING - Indústria e Comércio, Lda.">
+                <div class="brand-copy"><strong>Zhong Xing Angola</strong><span data-i18n="brandSubtitle">Indústria e Comércio, Lda.</span></div>
+            </a>
+            <div class="tabs" role="tablist" aria-label="Seções">
+                <button class="tab active" role="tab" aria-selected="true" data-page="landing" data-i18n="tabPresentation">Apresentação</button>
+                <button class="tab" role="tab" aria-selected="false" data-page="register" data-i18n="tabRegister">Registo</button>
+                <button class="tab locked" role="tab" aria-selected="false" aria-disabled="true" data-page="orders">
+                    <span data-i18n="tabOrders">Pedidos</span><span class="soon" data-i18n="soon">Em breve</span>
+                </button>
+            </div>
+            <div class="language" aria-label="Idioma">
+                <button type="button" class="active" data-lang="pt" aria-label="Português">PT</button>
+                <button type="button" data-lang="en" aria-label="English">EN</button>
+                <button type="button" data-lang="zh" aria-label="中文">中文</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="landing" class="page active" role="tabpanel">
+            <div class="hero">
+                <div class="shell hero-inner">
+                    <div>
+                        <div class="eyebrow" data-i18n="eyebrow">Industria metalurgica</div>
+                        <h1 data-i18n="heroTitle">Engenharia de aço.<br><em>Precisão em movimento.</em></h1>
+                        <p class="hero-lead" data-i18n="heroLead">Soluções metálicas desenvolvidas para operações exigentes. Projetamos, fabricamos e integramos componentes que tornam cada processo mais forte, seguro e eficiente.</p>
+                        <div class="actions">
+                            <button class="primary" type="button" data-tab="register" data-i18n="heroCta">Pré-registar a minha empresa</button>
+                            <div class="status-link"><strong><span class="status-dot"></span><span data-i18n="launchStatus">Portal em preparação</span></strong><span data-i18n="launchSub">Pedidos disponíveis em breve</span></div>
+                        </div>
+                        <div class="actions" style="margin-top:24px">
+                            <div class="status-link"><strong data-i18n="locationTitle">Angola</strong><span data-i18n="locationText">Luanda — Município do Tombwa</span></div>
+                            <div class="status-link"><strong data-i18n="phoneTitle">Contacto</strong><a href="tel:+244930395355" style="color:#aeb8c5;text-decoration:none">+244 930 395 355</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="capabilities">
+                    <div class="shell capability-grid">
+                        <div class="capability"><span class="capability-num">01</span><div><strong data-i18n="cap1Title">Estruturas metálicas</strong><span data-i18n="cap1Sub">Projetos sob medida</span></div></div>
+                        <div class="capability"><span class="capability-num">02</span><div><strong data-i18n="cap2Title">Corte e dobra CNC</strong><span data-i18n="cap2Sub">Alta precisão industrial</span></div></div>
+                        <div class="capability"><span class="capability-num">03</span><div><strong data-i18n="cap3Title">Caldeiraria</strong><span data-i18n="cap3Sub">Componentes e tanques</span></div></div>
+                        <div class="capability"><span class="capability-num">04</span><div><strong data-i18n="cap4Title">Engenharia aplicada</strong><span data-i18n="cap4Sub">Da ideia à produção</span></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" class="page register-page" role="tabpanel" aria-labelledby="registerTab">
+            <div class="shell register-layout">
+                <aside class="register-aside">
+                    <div class="eyebrow" data-i18n="registerEyebrow">Acesso antecipado</div>
+                    <h2 data-i18n="registerTitle">Prepare o seu acesso ao portal ZXIC.</h2>
+                    <p data-i18n="registerIntro">Conte-nos um pouco sobre a sua empresa para recebermos o seu pré-registo e atualizações sobre a abertura da plataforma.</p>
+                    <div class="trust-list">
+                        <div class="trust-item" data-i18n="trust1">Pre-registo empresarial seguro</div>
+                        <div class="trust-item" data-i18n="trust2">Atualizações por email</div>
+                        <div class="trust-item" data-i18n="trust3">Portal de pedidos em breve</div>
+                    </div>
+                </aside>
+                <div class="form-card">
+                    <div class="form-head"><strong data-i18n="formTitle">Dados da empresa</strong><span>* <span data-i18n="requiredText">Campos obrigatórios</span></span></div>
+                    <form id="preRegistrationForm">
+                        <div class="fields">
+                            <div class="field">
+                                <label for="companyName" data-i18n="companyLabel">Nome da empresa *</label>
+                                <input id="companyName" name="companyName" required data-i18n-placeholder="companyPlaceholder" placeholder="Ex: Metal Construções, Lda.">
+                            </div>
+                            <div class="field">
+                                <label for="contactName" data-i18n="contactLabel">Nome do empresário / responsável *</label>
+                                <input id="contactName" name="contactName" required data-i18n-placeholder="contactPlaceholder" placeholder="Nome completo">
+                            </div>
+                            <div class="field">
+                                <label for="email" data-i18n="emailLabel">Email corporativo *</label>
+                                <input id="email" name="email" type="email" required data-i18n-placeholder="emailPlaceholder" placeholder="compras@empresa.com">
+                            </div>
+                            <div class="field">
+                                <label for="phone" data-i18n="phoneLabel">Telefone / WhatsApp *</label>
+                                <input id="phone" name="phone" type="tel" required data-i18n-placeholder="phonePlaceholder" placeholder="+244 930 395 355">
+                            </div>
+                            <div class="field">
+                                <label for="sector" data-i18n="sectorLabel">Setor de atuação *</label>
+                                <select id="sector" name="sector" required>
+                                    <option value="" data-i18n="selectSector">Selecione o setor</option>
+                                    <option value="construction" data-i18n="sectorConstruction">Construção civil e estruturas</option>
+                                    <option value="energy" data-i18n="sectorEnergy">Energia e petróleo</option>
+                                    <option value="mining" data-i18n="sectorMining">Mineração</option>
+                                    <option value="agro" data-i18n="sectorAgro">Agroindústria</option>
+                                    <option value="trade" data-i18n="sectorTrade">Serralharia e revenda</option>
+                                    <option value="other" data-i18n="sectorOther">Outra indústria</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="employees" data-i18n="employeesLabel">Número de funcionários *</label>
+                                <select id="employees" name="employees" required>
+                                    <option value="" data-i18n="selectEmployees">Selecione o intervalo</option>
+                                    <option value="1-10">1–10</option>
+                                    <option value="11-50">11–50</option>
+                                    <option value="51-200">51–200</option>
+                                    <option value="201-500">201–500</option>
+                                    <option value="500+">500+</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="orderVolume" data-i18n="volumeLabel">Volume estimado de pedidos *</label>
+                                <select id="orderVolume" name="orderVolume" required>
+                                    <option value="" data-i18n="selectVolume">Selecione o volume</option>
+                                    <option value="1-10" data-i18n="volume1">Até 10 pedidos / mês</option>
+                                    <option value="11-50" data-i18n="volume2">11–50 pedidos / mês</option>
+                                    <option value="51-200" data-i18n="volume3">51–200 pedidos / mês</option>
+                                    <option value="200+" data-i18n="volume4">Mais de 200 pedidos / mês</option>
+                                    <option value="unknown" data-i18n="volumeUnknown">Ainda não definido</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="location" data-i18n="locationLabel">Província / cidade</label>
+                                <input id="location" name="location" data-i18n-placeholder="locationPlaceholder" placeholder="Ex: Luanda — Município do Tombwa">
+                            </div>
+                            <div class="field full">
+                                <label for="notes" data-i18n="notesLabel">Necessidades ou observações</label>
+                                <textarea id="notes" name="notes" data-i18n-placeholder="notesPlaceholder" placeholder="Descreva brevemente os materiais, volumes ou projetos de interesse..."></textarea>
+                            </div>
+                        </div>
+                        <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="consentText">Autorizo o tratamento destes dados para contacto comercial e envio de atualizações sobre o portal ZXIC.</span></label>
+                        <div class="form-actions">
+                            <button type="reset" class="secondary" data-i18n="clearButton">Limpar campos</button>
+                            <button type="submit" class="primary" data-i18n="saveButton">Guardar pré-registo</button>
+                        </div>
+                        <div class="data-note" data-i18n="dataNote">Os dados ficam guardados neste dispositivo até à integração com o sistema oficial.</div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="orders" class="page orders-page" role="tabpanel">
+            <div class="orders-card">
+                <div class="lock-icon" aria-hidden="true">◆</div>
+                <h2 data-i18n="ordersTitle">Área de Pedidos em breve</h2>
+                <p data-i18n="ordersText">O lançamento está a ser preparado. Faça o pré-registo da sua empresa para recebermos o seu perfil e ser avisado por email assim que o portal estiver disponível.</p>
+                <span class="soon-large" data-i18n="ordersDisabled">Funcionalidade indisponível</span>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const translations = {
+            pt: {
+                brandSubtitle:"Indústria e Comércio, Lda.", tabPresentation:"Apresentação", tabRegister:"Registo", tabOrders:"Pedidos", soon:"Em breve",
+                eyebrow:"Industria metalurgica", heroTitle:"Engenharia de aço.<br><em>Precisão em movimento.</em>", heroLead:"Soluções metálicas desenvolvidas para operações exigentes. Projetamos, fabricamos e integramos componentes que tornam cada processo mais forte, seguro e eficiente.", heroCta:"Pré-registar a minha empresa", launchStatus:"Portal em preparação", launchSub:"Pedidos disponíveis em breve",
+                locationTitle:"Angola", locationText:"Luanda — Município do Tombwa", phoneTitle:"Contacto",
+                cap1Title:"Estruturas metálicas", cap1Sub:"Projetos sob medida", cap2Title:"Corte e dobra CNC", cap2Sub:"Alta precisão industrial", cap3Title:"Caldeiraria", cap3Sub:"Componentes e tanques", cap4Title:"Engenharia aplicada", cap4Sub:"Da ideia à produção",
+                registerEyebrow:"Acesso antecipado", registerTitle:"Prepare o seu acesso ao portal ZXIC.", registerIntro:"Conte-nos um pouco sobre a sua empresa para recebermos o seu pré-registo e atualizações sobre a abertura da plataforma.", trust1:"Pré-registo empresarial seguro", trust2:"Atualizações por email", trust3:"Portal de pedidos em breve",
+                formTitle:"Dados da empresa", requiredText:"Campos obrigatórios", companyLabel:"Nome da empresa *", companyPlaceholder:"Ex: Metal Construções, Lda.", contactLabel:"Nome do empresário / responsável *", contactPlaceholder:"Nome completo", emailLabel:"Email corporativo *", emailPlaceholder:"compras@empresa.com", phoneLabel:"Telefone / WhatsApp *", phonePlaceholder:"+244 ...",
+                sectorLabel:"Setor de atuação *", selectSector:"Selecione o setor", sectorConstruction:"Construção civil e estruturas", sectorEnergy:"Energia e petróleo", sectorMining:"Mineração", sectorAgro:"Agroindústria", sectorTrade:"Serralharia e revenda", sectorOther:"Outra indústria",
+                employeesLabel:"Número de funcionários *", selectEmployees:"Selecione o intervalo", volumeLabel:"Volume estimado de pedidos *", selectVolume:"Selecione o volume", volume1:"Até 10 pedidos / mês", volume2:"11–50 pedidos / mês", volume3:"51–200 pedidos / mês", volume4:"Mais de 200 pedidos / mês", volumeUnknown:"Ainda não definido",
+                locationLabel:"Província / município / cidade", locationPlaceholder:"Ex: Luanda — Município do Tombwa", notesLabel:"Necessidades ou observações", notesPlaceholder:"Descreva brevemente os materiais, volumes ou projetos de interesse...", consentText:"Autorizo o tratamento destes dados para contacto comercial e envio de atualizações sobre o portal ZXIC.", clearButton:"Limpar campos", saveButton:"Guardar pré-registo", dataNote:"Os dados ficam guardados neste dispositivo até à integração com o sistema oficial.",
+                ordersTitle:"Área de Pedidos em breve", ordersText:"O lançamento está a ser preparado. Faça o pré-registo da sua empresa para recebermos o seu perfil e ser avisado por email assim que o portal estiver disponível.", ordersDisabled:"Funcionalidade indisponível", success:"Pré-registo guardado com sucesso. Obrigado pelo seu interesse."
+            },
+            en: {
+                brandSubtitle:"Industry and Trade, Ltd.", tabPresentation:"Overview", tabRegister:"Registration", tabOrders:"Orders", soon:"Soon",
+                eyebrow:"Metal industry", heroTitle:"Steel engineering.<br><em>Precision in motion.</em>", heroLead:"Metal solutions developed for demanding operations. We design, manufacture and integrate components that make every process stronger, safer and more efficient.", heroCta:"Pre-register my company", launchStatus:"Portal in preparation", launchSub:"Ordering available soon",
+                locationTitle:"Angola", locationText:"Luanda — Tombwa Municipality", phoneTitle:"Contact",
+                cap1Title:"Metal structures", cap1Sub:"Made-to-measure projects", cap2Title:"CNC cutting and bending", cap2Sub:"Industrial precision", cap3Title:"Boiler work", cap3Sub:"Components and tanks", cap4Title:"Applied engineering", cap4Sub:"From concept to production",
+                registerEyebrow:"Early access", registerTitle:"Prepare your access to the ZXIC portal.", registerIntro:"Tell us a little about your company so we can receive your pre-registration and keep you updated on the platform launch.", trust1:"Secure company pre-registration", trust2:"Updates by email", trust3:"Order portal coming soon",
+                formTitle:"Company details", requiredText:"Required fields", companyLabel:"Company name *", companyPlaceholder:"Example: Metal Construction Ltd.", contactLabel:"Business owner / contact person *", contactPlaceholder:"Full name", emailLabel:"Corporate email *", emailPlaceholder:"purchasing@company.com", phoneLabel:"Phone / WhatsApp *", phonePlaceholder:"+244 ...",
+                sectorLabel:"Industry sector *", selectSector:"Select a sector", sectorConstruction:"Construction and structures", sectorEnergy:"Energy and oil", sectorMining:"Mining", sectorAgro:"Agroindustry", sectorTrade:"Metalwork and resale", sectorOther:"Other industry",
+                employeesLabel:"Number of employees *", selectEmployees:"Select a range", volumeLabel:"Estimated order volume *", selectVolume:"Select a volume", volume1:"Up to 10 orders / month", volume2:"11–50 orders / month", volume3:"51–200 orders / month", volume4:"More than 200 orders / month", volumeUnknown:"Not defined yet",
+                locationLabel:"Province / municipality / city", locationPlaceholder:"Example: Luanda — Tombwa Municipality", notesLabel:"Requirements or notes", notesPlaceholder:"Briefly describe the materials, volumes or projects you are interested in...", consentText:"I authorize the use of this data for commercial contact and updates about the ZXIC portal.", clearButton:"Clear fields", saveButton:"Save pre-registration", dataNote:"Data is stored on this device until integration with the official system.",
+                ordersTitle:"Orders area coming soon", ordersText:"The launch is being prepared. Pre-register your company so we can receive your profile and notify you by email as soon as the portal is available.", ordersDisabled:"Feature unavailable", success:"Pre-registration saved successfully. Thank you for your interest."
+            },
+            zh: {
+                brandSubtitle:"工业与贸易有限公司", tabPresentation:"公司介绍", tabRegister:"企业注册", tabOrders:"订单", soon:"即将上线",
+                eyebrow:"金属工业", heroTitle:"钢铁工程。<br><em>精准流动。</em>", heroLead:"为严苛工业环境打造的金属解决方案。我们负责设计、制造和集成各种关键部件，使每道工序更强、更安全、更高效。", heroCta:"预注册我的企业", launchStatus:"平台筹备中", launchSub:"订单功能即将开放",
+                locationTitle:"安哥拉", locationText:"罗安达 — 通布瓦市", phoneTitle:"联系方式",
+                cap1Title:"金属结构", cap1Sub:"定制化项目", cap2Title:"数控切割折弯", cap2Sub:"工业级精度", cap3Title:"锅炉与金属加工", cap3Sub:"部件和储罐", cap4Title:"应用工程", cap4Sub:"从方案到生产",
+                registerEyebrow:"提前注册", registerTitle:"准备访问 ZXIC 企业门户。", registerIntro:"请简单介绍您的企业，以便我们接收您的预注册信息，并在平台上线时通知您。", trust1:"企业预注册安全可靠", trust2:"通过电子邮件接收更新", trust3:"订单门户即将上线",
+                formTitle:"企业资料", requiredText:"必填字段", companyLabel:"公司名称 *", companyPlaceholder:"例如：金属建筑有限公司", contactLabel:"企业负责人姓名 *", contactPlaceholder:"姓名", emailLabel:"企业邮箱 *", emailPlaceholder:"purchasing@company.com", phoneLabel:"电话号码 / WhatsApp *", phonePlaceholder:"+244 ...",
+                sectorLabel:"所属行业 *", selectSector:"请选择行业", sectorConstruction:"建筑与结构工程", sectorEnergy:"能源与石油", sectorMining:"矿业", sectorAgro:"农业工业", sectorTrade:"金属加工与经销", sectorOther:"其他行业",
+                employeesLabel:"员工人数 *", selectEmployees:"请选择范围", volumeLabel:"预计订单量 *", selectVolume:"请选择订单量", volume1:"每月最多10个订单", volume2:"每月11–50个订单", volume3:"每月51–200个订单", volume4:"每月超过200个订单", volumeUnknown:"尚未确定",
+                locationLabel:"省份 / 市 / 城市", locationPlaceholder:"例如：罗安达 — 通布瓦市", notesLabel:"需求或备注", notesPlaceholder:"请简要说明您需要的材料、数量或项目...", consentText:"我同意使用这些资料进行商业联系，并接收有关 ZXIC 企业门户的更新。", clearButton:"清除字段", saveButton:"保存预注册", dataNote:"在与官方系统集成之前，数据仅保存在此设备上。",
+                ordersTitle:"订单区域即将上线", ordersText:"平台正在准备发布。请完成企业预注册，以便我们了解您的需求，并在门户开放后通过电子邮件通知您。", ordersDisabled:"功能暂不可用", success:"预注册保存成功。感谢您的关注。"
+            }
+        };
+
+        const STORAGE_KEY = "zxic_preregistration_v1";
+        const LANGUAGE_KEY = "zxic_locale";
+        let currentLang = localStorage.getItem(LANGUAGE_KEY) || "pt";
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem(LANGUAGE_KEY, lang);
+            document.documentElement.lang = lang;
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.dataset.i18n;
+                if (translations[lang][key]) el.innerHTML = translations[lang][key];
+            });
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+                const key = el.dataset.i18nPlaceholder;
+                if (translations[lang][key]) el.placeholder = translations[lang][key];
+            });
+            document.querySelectorAll("[data-lang]").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === lang));
+        }
+
+        function showPage(pageName) {
+            document.querySelectorAll(".page").forEach(page => page.classList.toggle("active", page.id === pageName));
+            document.querySelectorAll(".tab").forEach(tab => {
+                const active = tab.dataset.page === pageName;
+                tab.classList.toggle("active", active);
+                tab.setAttribute("aria-selected", String(active));
+            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        document.querySelectorAll(".tab").forEach(tab => {
+            tab.addEventListener("click", () => {
+                if (tab.dataset.page !== "orders") showPage(tab.dataset.page);
+                else showPage("orders");
+            });
+        });
+        document.querySelectorAll("[data-tab]").forEach(control => control.addEventListener("click", () => showPage(control.dataset.tab)));
+        document.querySelectorAll("[data-lang]").forEach(btn => btn.addEventListener("click", () => applyLanguage(btn.dataset.lang)));
+
+        const form = document.getElementById("preRegistrationForm");
+        form.addEventListener("submit", event => {
+            event.preventDefault();
+            const data = Object.fromEntries(new FormData(form).entries());
+            data.consent = form.elements.consent.checked;
+            data.createdAt = new Date().toISOString();
+            data.locale = currentLang;
+            try {
+                const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+                existing.unshift(data);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+                form.reset();
+                const toast = document.getElementById("toast");
+                toast.textContent = translations[currentLang].success;
+                toast.classList.add("show");
+                setTimeout(() => toast.classList.remove("show"), 4000);
+            } catch (error) {
+                alert(currentLang === "zh" ? "无法保存数据，请检查浏览器存储设置。" : currentLang === "en" ? "Could not save data. Please check your browser storage settings." : "Não foi possível guardar os dados. Verifique as definições de armazenamento do navegador.");
+            }
+        });
+
+        applyLanguage(currentLang);
+        showPage("landing");
+    </script>
+</body>
+</html>
